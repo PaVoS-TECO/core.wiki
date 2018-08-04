@@ -1,0 +1,33 @@
+# Basic usage
+## 1. Setup all needed components
+In this example, we will use Graphite (with Grafana):  
+To install [Graphite](https://graphiteapp.org/) via [Docker](https://www.docker.com/), please run the following docker command  
+`docker run -d --name graphite --restart=always -p 80:80 -p 2003-2004:2003-2004 -p 2023-2024:2023-2024 -p 8125:8125/udp -p 8126:8126 graphiteapp/graphite-statsd`  
+  
+This will download graphite, set the ports 80, 2003-2004, 2023-2024, 8125, 8126  
+> Port 80 - nginx (server internal communication)  
+> Port 2003 - send data into Graphite via the Plaintext-Protocol  
+> Port 2004 - send data into Graphite via the Pickle-Protocol (better efficiency)  
+> Port 2023 - carbon-aggregator for Plaintext-Protocol  
+> Port 2024 - carbon-aggregator for Pickle-Protocol  
+> Port 8125 - statsd  
+> Port 8126 - statsd admin  
+  
+Also note that nginx will run our website on port 8080  
+http://your.address.here/8080/dashboard
+## 2. Sending data
+First, you will need a Java application that produces data and writes it to a **kafka-topic**.  
+In your app, where you want to send data, include the following statements:  
+  
+`TransferManager tm = new TransferManager();`  
+The TransferManager will be the main object we are going to need, in order to transfer our data.  
+  
+`tm.startDataTransfer(topic, dest);`  
+Now we will start to transfer data. The TransferManager will collect data from the kafka-topic "topic" and will send it to the destination "dest".  
+"topic" is a String (you can also use a **list of topics**) and "dest" is the enum "Destination".  
+  
+`tm.startDataTransfer("SenderTest", Destination.GRAPHITE);`  
+In this case, we are going to send our data from the topic "SenderTest" to Graphite.  
+  
+`tm.stopDataTransfer();`  
+After you are done with sending, or just closing the application, you will want to stop the data transfer.  
