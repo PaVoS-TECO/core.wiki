@@ -15,7 +15,24 @@ This will download graphite, set the ports 80, 2003-2004, 2023-2024, 8125, 8126
   
 Also note that nginx will run our website on port 8080  
 http://your.address.here/8080/dashboard
-## 2. Sending data
+## 2. Workflow explanation
+Let's ignore the fact that we don't yet know how to write our code.  
+We have to start by using **Kafka**.  
+Kafka has Topics, which are String values.  
+We will use a Topic called **"RandomGraphiteSenderTest"** in our example here.  
+We are then going to produce values for the variable **"particulateMatter_PM10"** for our Topic.  
+  
+Now, we have to understand how **Grafana** (the destination of our data) stores values.  
+Grafana uses a query to look for values from datasources.  
+![Grafana-Metrics](https://i.imgur.com/qyGiQuw.png)  
+We will nearly always have such a nested query.  
+In this case, we ask for all values of **"RandomGraphiteSenderTest"** and then filter them to only show us
+the ones, where the next nested value equals **"particulateMatter_PM10"**  
+  
+As you can see in this example, we have used the **Kafka Topic** name **"RandomGraphiteSenderTest"**
+as a general identifier for **Grafana** and then subcategorized this identifier into values.  
+The value that was used is **"particulateMatter_PM10"**.  
+## 3. Sending data
 First, you will need a Java application that produces data and writes it to a **kafka-topic**.  
 In your app, where you want to send data, include the following statements:  
   
