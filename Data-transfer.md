@@ -32,6 +32,8 @@ the ones, where the next nested value equals **"particulateMatter_PM10"**
 As you can see in this example, we have used the **Kafka Topic** name **"RandomGraphiteSenderTest"**
 as a general identifier for **Grafana** and then subcategorized this identifier into values.  
 The value that was used is **"particulateMatter_PM10"**.  
+  
+You can customize the name used in Grafana as well. For example, we could create a KafkaTopic "temperatureTest" and save the transfered data to "temperature".  
 ## 3. Sending data
 First, you will need a Java application that produces data and writes it to a **kafka-topic**.  
 In your app, where you want to send data, include the following statements:  
@@ -39,12 +41,14 @@ In your app, where you want to send data, include the following statements:
 `TransferManager tm = new TransferManager();`  
 The TransferManager will be the main object we are going to need, in order to transfer our data.  
   
-`tm.startDataTransfer(topic, dest);`  
-Now we will start to transfer data. The TransferManager will collect data from the kafka-topic "topic" and will send it to the destination "dest".  
-"topic" is a String (you can also use a **list of topics**) and "dest" is the enum "Destination".  
+`tm.startDataTransfer(kafkaTopics, graphTopic dest);` with a List of kafkaTopics  
+`tm.startDataTransfer(kafkaTopic, graphTopic dest);` or a single one  
+Now we will start to transfer data. The TransferManager will collect data from the kafkaTopic and will send it to the destination "dest". All data sent, will be stored in a folder-like structure, identified by graphTopic
+which is our root and from there extended by the different observation-types.  
+kafkaTopic is a String (you can also use a **list of topics**), graphTopic is a single String and "dest" is the enum "Destination".  
   
-`tm.startDataTransfer("SenderTest", Destination.GRAPHITE);`  
-In this case, we are going to send our data from the topic "SenderTest" to Graphite.  
+`tm.startDataTransfer("SenderTest", "Cluster-1", Destination.GRAPHITE);`  
+In this case, we are going to send our data from the topic "SenderTest" to Graphite. We store the data in the root folder "Cluster-1".  
   
 `tm.stopDataTransfer();`  
 After you are done with sending, or just closing the application, you will want to stop the data transfer.  
