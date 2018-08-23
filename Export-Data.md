@@ -6,7 +6,9 @@ All of these requests are running on the same servlet and differentiated by the 
 ## 1 Start new Export
 Starts a new export with the required parameters. For Example:
 
-`pavos-master.teco.edu/APort/ExporterServlet/Query?requestType=newExport&extension=csv&timeFrame=ASTandardizedTimeFrame&observedProperties=Comma,Separated,Properties&clusters=Comma,Separated,ClusterIDs`
+`pavos-master.teco.edu/APort/ExporterServlet/Query?requestType=newExport&downloadID=SomeAlphanumericID&extension=csv&timeFrame=ASTandardizedTimeFrame&observedProperties=Comma,Separated,Properties&clusters=Comma,Separated,ClusterIDs`
+
+Here the donwloadID is a hashed String from theInformation about the requested export. So if the same export is requested two times, only one export is done and both get to download the same file.
 
 ## 2 Get Export Status
 Sends a request for the status of the export. For Example:
