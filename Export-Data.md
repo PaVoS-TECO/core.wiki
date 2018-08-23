@@ -8,7 +8,11 @@ Starts a new export with the required parameters. For Example:
 
 `pavos-master.teco.edu/APort/ExporterServlet/Query?requestType=newExport&downloadID=SomeAlphanumericID&extension=csv&timeFrame=ASTandardizedTimeFrame&observedProperties=Comma,Separated,Properties&clusters=Comma,Separated,ClusterIDs`
 
-Here the donwloadID is a hashed String from theInformation about the requested export. So if the same export is requested two times, only one export is done and both get to download the same file.
+* donwloadID : is a hashed String from the Information about the requested export. So if the same export is requested two times, only one export is done and both get to download the same file.
+* extension : is the filetype that should be used for the export. Possible types can be requested as defined below.
+* timeFrame : defines the time interval of the data that should be exported.
+* observedProperties : the observed Properties that should be exported (For example the temperature). These are given comma separated, so that more than one can be exported.
+* clusters : A comma separated list of the clusterIDs that should be used for the export.
 
 ## 2 Get Export Status
 Sends a request for the status of the export. For Example:
