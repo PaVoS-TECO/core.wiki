@@ -1,7 +1,7 @@
 # Export interaction
 
 It is possible to get different kinds of information and start different processes by using the ExportServlet. All of these are summed up here.
-All of these requests are running on the same servlet and differentiated by the "requestType" parameter. The parameters are passed by using GET functionality.
+All of these requests are running on the same servlet and differentiated by the "requestType" parameter. The parameters are passed by using GET functionality. If the parameters are wrong or some are missing, an http error 400 is sent back.
 
 ## 1 Start new Export
 Starts a new export with the required parameters. For example:
@@ -13,6 +13,8 @@ Starts a new export with the required parameters. For example:
 * timeFrame : defines the time interval of the data that should be exported.
 * observedProperties : the observed properties that should be exported (for example the temperature). These are given comma separated, so that more than one can be exported.
 * clusters : A comma separated list of the clusterIDs that should be used for the export.
+
+Will return the String "started" if so.
 
 ## 2 Get Export Status
 Sends a request for the status of the export. For example:
