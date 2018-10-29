@@ -15,7 +15,7 @@ service   | variable                      | type [1]| default [2]              |
 Graphite  | PAVOS_GRAPHITE_FROM_BEGINNING | boolean | "false"                  | whether a start from the beginning is required
 Graphite  | PAVOS_GRAPHITE_HOST_NAME      | String  | "pavos.oliver.pw"        | host-name of Graphite
 Graphite  | PAVOS_GRAPHITE_PORT           | int     | "2004"                   | port of the Graphite-connection
-Memcached | PAVOS_MEMCACHED_LOCATION      | String  | "pavos.oliver.pw"        | host-name of Memca hed
+Memcached | PAVOS_MEMCACHED_LOCATION      | String  | "pavos.oliver.pw"        | host-name of Memcached
 Memcached | PAVOS_MEMCACHED_PORT          | int     | "11211"                  | port of Memcached
 Grid      | PAVOS_DEFAULT_GRID_NAME       | String  | "recursiveRectangleGrid" | name of the Grid
 Grid      | PAVOS_DEFAULT_GRID_ROWS       | int     | "2"                      | rows of the Grid
