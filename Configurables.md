@@ -31,3 +31,17 @@ Kafka     | SCHEMA_REGISTRY_URL_CONFIG    | String  | "http://localhost:8081"  |
 * **[1]: "type" defines the required scope of the parameter, but environment variables are always of type String (i.e. conversion will take place internally)**
 * **[2]: Default values are used if the environment variables are not set**
 * **[3]: Leaflet only allows latitudes in the range [-85.0,85.0]**
+
+## Webinterface
+Many settings of the webinterface can be configured in the file `src/main/webapp/resources/js/app/appManager.js`.
+
+variable | type | default | description
+--- | --- | --- | ---
+SERVER_URL | String | 'http://pavos.oliver.pw' | URL of the machine where the Core is running
+EDMS_PORT | int | '8084' | port of the [export servlet](https://github.com/PaVoS-TECO/export-download-management-servlet)
+CORE_PORT | int | '7700' | socket port of core for communication
+GRAFANA_PORT | int | '3000' | port of Grafana
+GRAFANA_PANEL_TYPE | String | 'd-solo' | -
+GRAFANA_PANEL_ID | String | '86xD1ahik' | -
+
+> Note: there are a few other configurables that are not mentioned here.
