@@ -33,7 +33,7 @@ Kafka     | SCHEMA_REGISTRY_URL_CONFIG    | String  | "http://localhost:8081"  |
 * **[3]: Leaflet only allows latitudes in the range [-85.0,85.0]**
 
 ## Webinterface
-Many settings of the webinterface can be configured in the file `src/main/webapp/resources/js/app/appManager.js`.
+Many settings of the webinterface can be configured in the file `src/main/webapp/resources/js/app/appManager.js` of the [webinterface repo](https://github.com/PaVoS-TECO/webinterface).
 
 variable | type | default | description
 --- | --- | --- | ---
